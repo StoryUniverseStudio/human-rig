@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.8.0/asset.schema.json",
+  "schema": 1,
+  "name": "human-rig",
+  "title": "Human rig",
+  "description": "A skeleton for the Human body, with fingers, toes and joints that follow any age, height and build.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/human-rig",
+  "tags": ["animation", "armature", "bone", "character", "hand", "human", "pose", "rig", "skeleton"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "sources": [
+    {
+      "title": "MakeHuman base mesh, joints and skin weights",
+      "author": "Data Collection AB, Joel Palmius and Jonas Hauquier, with original work by Manuel Bastioni",
+      "url": "https://github.com/makehumancommunity/makehuman",
+      "license": "CC0-1.0"
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Body joints",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [{"name": "Body", "type": "object", "description": "A Human body with Fitting mesh on, before it is bent"}]
+      },
+      {
+        "name": "Body motion",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [
+          {"name": "Joints", "type": "object", "description": "The piece with Body joints"},
+          {"name": "Rig", "type": "object", "description": "The skeleton"},
+          {
+            "name": "On the floor",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "1 moves the figure up or down until its lowest skin is on the floor"
+          }
+        ]
+      },
+      {
+        "name": "Body shape",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [{"name": "Body", "type": "object", "description": "A Human body with Fitting mesh on, before it is bent"}]
+      },
+      {
+        "name": "Follow the body",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [
+          {"name": "Motion", "type": "object", "description": "The piece with Body motion"},
+          {
+            "name": "Strands",
+            "type": "boolean",
+            "default": false,
+            "description": "For hair: each strand moves as one, with the skin at its root"
+          },
+          {"name": "Head only", "type": "boolean", "default": false, "description": "Moves the whole piece with the head, unbent"},
+          {"name": "Skin", "type": "boolean", "default": false, "description": "For the body itself"}
+        ]
+      },
+      {
+        "name": "Same shape",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [{"name": "Object", "type": "object", "description": "The piece to repeat here"}]
+      },
+      {"name": "Human rig", "kind": "object", "file": "Human rig.blend"},
+      {"name": "Human rig joints", "kind": "object", "file": "Human rig.blend"},
+      {"name": "Human rig motion", "kind": "object", "file": "Human rig.blend"}
+    ]
+  }
+}
