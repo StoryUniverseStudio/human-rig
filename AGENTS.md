@@ -52,7 +52,7 @@ rig.pose.bones["forearm.L"].rotation_mode = "YXZ"; rig.pose.bones["forearm.L"].r
 - **Body motion and Body joints find bones and points by number.** Never reorder them.
 - **Follow the body:** use Skin for the body itself, Strands for hair that grew on the unbent body, and Head only for eyes, teeth, tongue, brows and lashes. With none of them it's for clothes.
 - **Fit things to the unbent body,** then add Follow the body. Something fitted to the bent body is already in place, and would bend twice.
-- **On the floor** moves the skin and everything that follows it, but not the bones. Moving the bones by the height of the body makes a loop, because the body depends on them.
+- **On the floor** moves the skin and everything that follows it, but not the bones. To bring the bones along, use two skeletons, as Human figure does. Give Body motion a hidden one that isn't moved, and it stores the distance in `floor`. Then move the real skeleton by that, and leave On the floor at 0 where the skin follows it. With only one skeleton, Blender finds a loop.
 - **It writes** `bent w`, `bent v` and `bent shift` on the skin. [Loose hair](https://github.com/StoryUniverseStudio/loose-hair) and [Tied hair](https://github.com/StoryUniverseStudio/tied-hair) read them, so that hair hangs down when the head tilts.
 
 ## Change it

@@ -65,4 +65,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** Body motion also stores how far the floor is, so a skeleton can come down with the body
 - **1.0.0:** first version
