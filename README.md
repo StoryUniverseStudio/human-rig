@@ -25,7 +25,7 @@ Made and tested in Blender 5.3 with Cycles. Older versions haven't been tested.
 | Human rig joints, with **Body joints** | One point for each bone, where that joint is in the body |
 | Human rig motion, with **Body shape** and **Body motion** | The fitting mesh, where each point knows how it will move |
 | **Follow the body** | Added last to any piece. It moves with the skin nearest to it |
-| **Raise by the sole** | Goes after Body motion, and stands the figure higher by the thickness of its shoes |
+| **Raise by the sole** | Goes after Body motion, and raises the figure until the lowest corner of its soles is on the floor |
 | **Room for cloth** | Thickens the legs slightly, so that hands rest on trousers and not in them |
 | **Same shape** | Repeats another piece, so that the body can be used bent and unbent |
 
@@ -67,6 +67,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.1:** Raise by the sole finds the lowest corner of the soles in any pose, so shoes stand on the floor in walking and kneeling. Bare feet are the same
 - **1.2.0:** adds Raise by the sole and Room for cloth, for people who wear clothes. Everything else is the same
 - **1.1.0:** Body motion also stores how far the floor is, so a skeleton can come down with the body
 - **1.0.0:** first version
