@@ -8,7 +8,7 @@ A skeleton for the Human body, with fingers, toes and joints that follow any age
 
 | File | What it is |
 |---|---|
-| `Human rig.blend` | The skeleton, its two helper meshes and five node groups |
+| `Human rig.blend` | The skeleton, its two helper meshes and seven node groups |
 | `asset.json` | The version, every setting with its limits, and what it needs |
 
 ## Use it from Python
@@ -53,6 +53,8 @@ rig.pose.bones["forearm.L"].rotation_mode = "YXZ"; rig.pose.bones["forearm.L"].r
 - **Follow the body:** use Skin for the body itself, Strands for hair that grew on the unbent body, and Head only for eyes, teeth, tongue, brows and lashes. With none of them it's for clothes.
 - **Fit things to the unbent body,** then add Follow the body. Something fitted to the bent body is already in place, and would bend twice.
 - **On the floor** moves the skin and everything that follows it, but not the bones. To bring the bones along, use two skeletons, as Human figure does. Give Body motion a hidden one that isn't moved, and it stores the distance in `floor`. Then move the real skeleton by that, and leave On the floor at 0 where the skin follows it. With only one skeleton, Blender finds a loop.
+- **Raise by the sole** adds to `floor` only. Put it after Body motion on the motion piece, and multiply its Sole height by the same number as On the floor.
+- **Room for cloth** goes last on a hidden copy of the bent body that hands rest on, never on the skin itself. It reads `rest` and moves only the legs.
 - **It writes** `bent w`, `bent v` and `bent shift` on the skin. [Loose hair](https://github.com/StoryUniverseStudio/loose-hair) and [Tied hair](https://github.com/StoryUniverseStudio/tied-hair) read them, so that hair hangs down when the head tilts.
 
 ## Change it

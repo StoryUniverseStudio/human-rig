@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.8.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.15.0/asset.schema.json",
   "schema": 1,
   "name": "human-rig",
   "title": "Human rig",
   "description": "A skeleton for the Human body, with fingers, toes and joints that follow any age, height and build.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/human-rig",
@@ -64,6 +64,27 @@
           },
           {"name": "Head only", "type": "boolean", "default": false, "description": "Moves the whole piece with the head, unbent"},
           {"name": "Skin", "type": "boolean", "default": false, "description": "For the body itself"}
+        ]
+      },
+      {
+        "name": "Raise by the sole",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [{"name": "Sole height", "type": "number", "default": 0.0, "min": 0.0, "max": 0.2, "description": "How thick the soles are"}]
+      },
+      {
+        "name": "Room for cloth",
+        "kind": "node_group",
+        "file": "Human rig.blend",
+        "settings": [
+          {
+            "name": "Thickness",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.03,
+            "description": "How far above the thighs the cloth is"
+          }
         ]
       },
       {
